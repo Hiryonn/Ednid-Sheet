@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Ednid Sheets</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Ednid Sheets</div>
+    <div class="menu">
+      <button id="btnNew" title="Nouveau (Ctrl+N)">Nouveau</button>
+      <button id="btnOpen" title="Ouvrir (Ctrl+O)">Ouvrir</button>
+      <button id="btnSave" title="Enregistrer (Ctrl+S)">Enregistrer</button>
+      <button id="btnSaveAs" title="Enregistrer sous (Ctrl+Maj+S)">Enregistrer sous</button>
+      <span class="sep"></span>
+      <button id="btnCsv" title="Exporter en CSV (compatible Excel)">CSV</button>
+    </div>
+    <div id="ednidAccount" class="account"></div>
+  </header>
+
+  <div class="toolbar">
+    <button id="btnBold" title="Gras (Ctrl+B)"><b>G</b></button>
+    <button id="btnAlignL" title="Aligner à gauche">⇤</button>
+    <button id="btnAlignC" title="Centrer">↔</button>
+    <button id="btnAlignR" title="Aligner à droite">⇥</button>
+    <span class="sep"></span>
+    <button id="btnSum" title="Insérer une somme (Σ)">Σ Somme</button>
+    <span class="hint">Formules : =A1+B2, =SOMME(A1:A9), =SI(A1>10;"oui";"non")</span>
+  </div>
+
+  <div class="formulabar">
+    <input id="nameBox" class="namebox" value="A1" spellcheck="false" aria-label="Cellule">
+    <span class="fx">fx</span>
+    <input id="formulaInput" class="formula-input" spellcheck="false" placeholder="Tape une valeur ou une formule commençant par =" aria-label="Contenu de la cellule">
+  </div>
+
+  <div class="sheet-head">
+    <input id="sheetTitle" class="sheet-title" placeholder="Titre du classeur" maxlength="120" spellcheck="false">
+    <span id="rangeInfo" class="muted"></span>
+  </div>
+
+  <main id="gridWrap" class="grid-wrap">
+    <table id="grid" tabindex="0" aria-label="Feuille de calcul"></table>
+  </main>
+
+  <footer class="statusbar">
+    <span id="stats"></span>
+    <span id="saveState" class="muted"></span>
+    <span id="fileState" class="muted">Nouveau classeur</span>
+  </footer>
+
+  <div id="unsaved" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="unsavedTitle">
+    <div class="modal-box">
+      <h2 id="unsavedTitle">Modifications non enregistrées</h2>
+      <p>Ce classeur a des modifications qui ne sont pas enregistrées. Que voulez-vous faire ?</p>
+      <div class="modal-actions">
+        <button id="unsavedCancel">Annuler</button>
+        <button id="unsavedDiscard">Ne pas enregistrer</button>
+        <button id="unsavedSave" class="primary">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/ednid-ui.js"></script>
+  <script src="formulas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
