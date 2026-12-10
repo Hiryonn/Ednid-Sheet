@@ -21,6 +21,10 @@ contextBridge.exposeInMainWorld('app', {
   saveBase64: (opts) => ipcRenderer.invoke('dialog:save-base64', opts),
   exportPdf: (opts) => ipcRenderer.invoke('export:pdf', opts),
   reveal: (file) => ipcRenderer.invoke('shell:reveal', file),
+  openSheet: (file) => ipcRenderer.invoke('sheet:open', file || null),
+  saveSheet: (opts) => ipcRenderer.invoke('sheet:save', opts),
+  readClipboard: () => ipcRenderer.invoke('clipboard:read'),
+  writeClipboard: (text) => ipcRenderer.invoke('clipboard:write', text),
   readStore: (name) => ipcRenderer.invoke('store:read', name),
   writeStore: (name, text) => ipcRenderer.invoke('store:write', name, text),
   // Fermeture : le processus principal demande à la page si des modifications sont à traiter

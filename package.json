@@ -1,19 +1,22 @@
 {
   "name": "ednid-sheets",
   "productName": "Ednid Sheets",
-  "version": "1.0.0",
-  "description": "Tableur dans l'esprit d'Excel : formules, plages, import et export CSV.",
+  "version": "1.1.0",
+  "description": "Tableur dans l'esprit d'Excel : plus de 100 fonctions en français, plusieurs feuilles, mise en forme, tri, filtres, import et export Excel et CSV.",
   "main": "main.js",
   "author": "Ednid Factory",
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Hiryonn/Ednid-Sheets.git"
+    "url": "https://github.com/Hiryonn/Ednid-Sheet.git"
   },
   "scripts": {
     "start": "electron .",
     "test": "node --test",
     "dist": "electron-builder --win --x64 --publish never"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
   },
   "devDependencies": {
     "electron": "^33.0.0",
@@ -26,6 +29,7 @@
     "files": [
       "main.js",
       "preload.js",
+      "xlsx.js",
       "src/**/*",
       "renderer/**/*",
       "build/icon.png",

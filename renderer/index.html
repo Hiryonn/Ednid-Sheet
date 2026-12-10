@@ -2,38 +2,104 @@
 <html lang="fr" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
   <title>Ednid Sheets</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
+    <img class="brand-icon" src="../build/icon.png" alt="">
     <div class="brand">Ednid Sheets</div>
     <div class="menu">
-      <button id="btnNew" title="Nouveau (Ctrl+N)">Nouveau</button>
-      <button id="btnOpen" title="Ouvrir (Ctrl+O)">Ouvrir</button>
+      <button id="btnNew" title="Nouveau classeur (Ctrl+N)">Nouveau</button>
+      <button id="btnOpen" title="Ouvrir un classeur Ednid Sheets, Excel (.xlsx) ou CSV (Ctrl+O)">Ouvrir</button>
       <button id="btnSave" title="Enregistrer (Ctrl+S)">Enregistrer</button>
-      <button id="btnSaveAs" title="Enregistrer sous (Ctrl+Maj+S)">Enregistrer sous</button>
+      <button id="btnSaveAs" title="Enregistrer sous, en .esheet ou en Excel (Ctrl+Maj+S)">Enregistrer sous</button>
       <span class="sep"></span>
-      <button id="btnCsv" title="Exporter en CSV (compatible Excel)">CSV</button>
+      <button id="btnExport" class="has-caret" title="Exporter en Excel, CSV ou PDF">Exporter</button>
     </div>
     <div id="ednidAccount" class="account"></div>
   </header>
 
-  <div class="toolbar">
-    <button id="btnBold" title="Gras (Ctrl+B)"><b>G</b></button>
-    <button id="btnAlignL" title="Aligner à gauche">⇤</button>
-    <button id="btnAlignC" title="Centrer">↔</button>
-    <button id="btnAlignR" title="Aligner à droite">⇥</button>
-    <span class="sep"></span>
-    <button id="btnSum" title="Insérer une somme (Σ)">Σ Somme</button>
-    <span class="hint">Formules : =A1+B2, =SOMME(A1:A9), =SI(A1>10;"oui";"non")</span>
+  <div class="toolbar" id="toolbar">
+    <div class="group">
+      <button id="btnUndo" class="icon" title="Annuler (Ctrl+Z)" disabled>↶</button>
+      <button id="btnRedo" class="icon" title="Rétablir (Ctrl+Y)" disabled>↷</button>
+    </div>
+    <div class="group">
+      <select id="selFontSize" title="Taille du texte">
+        <option>8</option><option>9</option><option>10</option><option selected>11</option><option>12</option><option>14</option>
+        <option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>36</option>
+      </select>
+      <button id="btnBold" class="icon" title="Gras (Ctrl+B)"><b>G</b></button>
+      <button id="btnItalic" class="icon" title="Italique (Ctrl+I)"><i>I</i></button>
+      <button id="btnUnderline" class="icon" title="Souligné (Ctrl+U)"><u>S</u></button>
+      <button id="btnStrike" class="icon" title="Barré (Ctrl+5)"><s>ab</s></button>
+      <button id="btnColor" class="icon color-btn" title="Couleur du texte"><span>A</span><i id="colorBar" style="background:#e5484d"></i></button>
+      <button id="btnFill" class="icon color-btn" title="Couleur de remplissage"><span>▨</span><i id="fillBar" style="background:#ffd84d"></i></button>
+      <button id="btnBorders" class="icon" title="Bordures (toutes les cellules sélectionnées)"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="2" width="12" height="12" rx="1"/><path d="M8 2v12M2 8h12"/></svg></button>
+    </div>
+    <div class="group">
+      <button id="btnAlignL" class="icon" title="Aligner à gauche"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 3h12M2 6.5h8M2 10h12M2 13.5h8"/></svg></button>
+      <button id="btnAlignC" class="icon" title="Centrer"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 3h12M4 6.5h8M2 10h12M4 13.5h8"/></svg></button>
+      <button id="btnAlignR" class="icon" title="Aligner à droite"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 3h12M6 6.5h8M2 10h12M6 13.5h8"/></svg></button>
+      <button id="btnWrap" class="icon" title="Renvoyer à la ligne automatiquement"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 3.5h12M2 8h10a2 2 0 0 1 0 4H8m1.5-1.8L8 12l1.5 1.8M2 12.5h3"/></svg></button>
+    </div>
+    <div class="group">
+      <select id="selFormat" title="Format de nombre">
+        <option value="">Standard</option>
+        <option value="number">Nombre</option>
+        <option value="currency">Monétaire (€)</option>
+        <option value="percent">Pourcentage</option>
+        <option value="date">Date courte</option>
+        <option value="longdate">Date longue</option>
+        <option value="time">Heure</option>
+        <option value="datetime">Date et heure</option>
+        <option value="scientific">Scientifique</option>
+        <option value="text">Texte</option>
+      </select>
+      <button id="btnCurrency" class="icon" title="Format monétaire (€)">€</button>
+      <button id="btnPercent" class="icon" title="Pourcentage">%</button>
+      <button id="btnThousands" class="icon" title="Séparateur de milliers">000</button>
+      <button id="btnDecPlus" class="icon small" title="Ajouter une décimale">,0+</button>
+      <button id="btnDecMinus" class="icon small" title="Retirer une décimale">,0−</button>
+    </div>
+    <div class="group">
+      <button id="btnInsert" class="has-caret" title="Insérer des lignes ou des colonnes">Insérer</button>
+      <button id="btnDelete" class="has-caret" title="Supprimer des lignes ou des colonnes">Supprimer</button>
+    </div>
+    <div class="group">
+      <button id="btnSum" class="has-caret" title="Somme automatique (Alt+=) ; la flèche propose d’autres calculs">Σ</button>
+      <button id="btnFx" class="icon" title="Insérer une fonction">ƒx</button>
+    </div>
+    <div class="group">
+      <button id="btnSortAsc" class="icon" title="Trier de A à Z (plus petit au plus grand)">A↓Z</button>
+      <button id="btnSortDesc" class="icon" title="Trier de Z à A (plus grand au plus petit)">Z↓A</button>
+      <button id="btnSortCustom" class="icon" title="Tri personnalisé…">⇅</button>
+      <button id="btnFilter" class="icon" title="Filtrer (Ctrl+Maj+L)"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 3h12l-4.5 5.5V13l-3 1.5V8.5z"/></svg></button>
+    </div>
+    <div class="group">
+      <button id="btnFreeze" class="has-caret" title="Figer la première ligne ou la première colonne">Figer</button>
+      <button id="btnFind" class="icon" title="Rechercher et remplacer (Ctrl+F / Ctrl+H)"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></button>
+    </div>
+  </div>
+
+  <div id="findBar" class="findbar" hidden>
+    <input id="findText" placeholder="Rechercher" spellcheck="false">
+    <input id="replaceText" placeholder="Remplacer par" spellcheck="false">
+    <label><input type="checkbox" id="findCase"> Respecter la casse</label>
+    <label><input type="checkbox" id="findWhole"> Cellule entière</label>
+    <button id="findNext">Suivant</button>
+    <button id="replaceOne">Remplacer</button>
+    <button id="replaceAll">Tout remplacer</button>
+    <span id="findInfo" class="muted"></span>
+    <button id="findClose" class="icon" title="Fermer (Échap)">✕</button>
   </div>
 
   <div class="formulabar">
-    <input id="nameBox" class="namebox" value="A1" spellcheck="false" aria-label="Cellule">
-    <span class="fx">fx</span>
-    <input id="formulaInput" class="formula-input" spellcheck="false" placeholder="Tape une valeur ou une formule commençant par =" aria-label="Contenu de la cellule">
+    <input id="nameBox" class="namebox" value="A1" spellcheck="false" aria-label="Cellule" title="Adresse de la cellule (tape B7 ou A1:C5 pour y aller)">
+    <span class="fx" id="fxLabel" title="Insérer une fonction">ƒx</span>
+    <input id="formulaInput" class="formula-input" spellcheck="false" placeholder="Tape une valeur ou une formule commençant par =" aria-label="Contenu de la cellule" autocomplete="off">
   </div>
 
   <div class="sheet-head">
@@ -45,11 +111,28 @@
     <table id="grid" tabindex="0" aria-label="Feuille de calcul"></table>
   </main>
 
+  <div class="tabsbar">
+    <button id="btnAddSheet" class="icon" title="Nouvelle feuille (Maj+F11)">＋</button>
+    <div id="tabs" class="tabs" role="tablist"></div>
+  </div>
+
   <footer class="statusbar">
     <span id="stats"></span>
     <span id="saveState" class="muted"></span>
     <span id="fileState" class="muted">Nouveau classeur</span>
+    <label class="zoom" title="Zoom">
+      <select id="selZoom">
+        <option value="0.5">50 %</option><option value="0.75">75 %</option><option value="0.9">90 %</option>
+        <option value="1" selected>100 %</option><option value="1.1">110 %</option><option value="1.25">125 %</option>
+        <option value="1.5">150 %</option><option value="2">200 %</option>
+      </select>
+    </label>
   </footer>
+
+  <!-- Menus contextuels et fenêtres (remplis par app.js) -->
+  <div id="menu" class="ctxmenu" hidden></div>
+  <div id="popover" class="popover" hidden></div>
+  <div id="autocomplete" class="autocomplete" hidden></div>
 
   <div id="unsaved" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="unsavedTitle">
     <div class="modal-box">
@@ -61,6 +144,10 @@
         <button id="unsavedSave" class="primary">Enregistrer</button>
       </div>
     </div>
+  </div>
+
+  <div id="dialog" class="modal" hidden role="dialog" aria-modal="true">
+    <div class="modal-box" id="dialogBox"></div>
   </div>
 
   <script src="vendor/ednid-ui.js"></script>
