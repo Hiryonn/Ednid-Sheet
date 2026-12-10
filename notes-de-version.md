@@ -1,5 +1,9 @@
 # Notes de version
 
+## 1.1.1
+
+- Ctrl+Z, Ctrl+Y et Ctrl+Maj+Z fonctionnent pendant la saisie dans une cellule (un mot à la fois) et quand le focus est sur une liste de la barre d'outils.
+
 ## 1.1.0
 
 - Nouvelle icône verte, propre à Ednid Sheets.

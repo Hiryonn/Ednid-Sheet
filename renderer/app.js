@@ -585,11 +585,28 @@
       if (initial === undefined) input.setSelectionRange(input.value.length, input.value.length);
       else input.setSelectionRange(input.value.length, input.value.length);
     }
+    // Annuler / rétablir pendant la saisie (Ctrl+Z dans la cellule) : historique propre à cette saisie.
+    // L'annulation native n'enlevait qu'une lettre, car la barre de formule est recopiée à chaque frappe.
+    const ed = state.editing;
+    ed.hist = window.EdnidHistorique.create({
+      read: () => ({ v: input.value, sel: [input.selectionStart, input.selectionEnd] }),
+      getSel: () => [input.selectionStart, input.selectionEnd],
+      write: (st, sel) => {
+        input.value = st.v;
+        try { input.setSelectionRange(...(sel || st.sel)); } catch { /* */ }
+        ed.pick = null;
+        syncEditors();
+      },
+      same: (a, b) => a.v === b.v,
+    });
+    ed.hist.reset();
     syncEditors();
   }
-  function syncEditors() {
+  // kind : type d'étape pour l'historique de saisie (voir historique.js)
+  function syncEditors(kind = 'autre', breakAfter = false) {
     const ed = state.editing;
     if (!ed) return;
+    if (ed.hist) ed.hist.record(kind, { breakAfter });
     if (ed.where === 'cell') $('formulaInput').value = ed.input.value;
     showAutocomplete(ed.input);
     highlightFormulaRefs(ed.input.value);
@@ -774,6 +791,12 @@
   function editorKeydown(e) {
     const ed = state.editing;
     if (!ed || e.target !== ed.input) return;
+    const histKey = window.EdnidHistorique.shortcut(e);
+    if (histKey) {
+      e.preventDefault();
+      if (ed.hist) ed.hist[histKey]();
+      return;
+    }
     if (!ac.hidden && acItems.length) {
       if (e.key === 'ArrowDown') { e.preventDefault(); acIndex = (acIndex + 1) % acItems.length; showAutocomplete(ed.input); return; }
       if (e.key === 'ArrowUp') { e.preventDefault(); acIndex = (acIndex - 1 + acItems.length) % acItems.length; showAutocomplete(ed.input); return; }
@@ -795,7 +818,21 @@
   document.addEventListener('keydown', editorKeydown, true);
   document.addEventListener('input', (e) => {
     const ed = state.editing;
-    if (ed && e.target === ed.input) { ed.pick = null; syncEditors(); }
+    if (ed && e.target === ed.input) {
+      ed.pick = null;
+      const typed = (e.inputType === 'insertText' || e.inputType === 'insertCompositionText') && e.data;
+      syncEditors(typed ? 'frappe' : e.inputType && e.inputType.startsWith('delete') ? 'effacement' : 'autre', !!(typed && /\s$/.test(e.data)));
+    }
+  }, true);
+  document.addEventListener('beforeinput', (e) => {
+    const ed = state.editing;
+    if (!ed || e.target !== ed.input || !ed.hist) return;
+    if (e.inputType === 'historyUndo' || e.inputType === 'historyRedo') {
+      e.preventDefault();
+      if (e.inputType === 'historyUndo') ed.hist.undo(); else ed.hist.redo();
+    } else {
+      ed.hist.before();
+    }
   }, true);
   document.addEventListener('click', (e) => {
     const ed = state.editing;
@@ -1859,6 +1896,11 @@
     if (ctrl && lk === 'n') { e.preventDefault(); newSheet(); return; }
     if (ctrl && lk === 'f') { e.preventDefault(); openFind(false); return; }
     if (ctrl && lk === 'h') { e.preventDefault(); openFind(true); return; }
+    // Ctrl+Z / Ctrl+Y quand le focus est sur une liste ou un bouton de la barre d'outils (taille,
+    // format, couleur…) : on annule dans la feuille. Seuls les vrais champs de texte gardent le leur.
+    const histKey = ctrl && window.EdnidHistorique.shortcut(e);
+    const textField = t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && /^(text|search|number|email|url|tel|password|)$/i.test(t.type)));
+    if (histKey && !textField) { e.preventDefault(); if (histKey === 'undo') undo(); else redo(); return; }
     if (inField) {
       if (t === $('formulaInput') && !state.editing) return; // la barre de formule démarre l'édition à la saisie
       return;

@@ -1,7 +1,7 @@
 {
   "name": "ednid-sheets",
   "productName": "Ednid Sheets",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Tableur dans l'esprit d'Excel : plus de 100 fonctions en français, plusieurs feuilles, mise en forme, tri, filtres, import et export Excel et CSV.",
   "main": "main.js",
   "author": "Ednid Factory",
