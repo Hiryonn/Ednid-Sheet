@@ -13,6 +13,8 @@
 //
 //   EdnidHistorique.bindField(textarea, { onChange }) : prêt à l'emploi pour un <input>/<textarea>.
 //   EdnidHistorique.bindEditable(div, { onChange })   : prêt à l'emploi pour un contenteditable.
+// Source unique : ednid-factory/sdk. Ne modifie pas les copies dans les logiciels :
+// corrige ici puis lance « npm run sdk » dans ednid-factory (voir sdk/README.md).
 (function () {
   const GROUP_MS = 1000; // les frappes rapprochées forment une seule étape d'annulation
   const LIMIT = 300;
