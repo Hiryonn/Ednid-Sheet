@@ -3,6 +3,7 @@
 // fenêtre, boîtes de dialogue (ouvrir / enregistrer), export PDF, petit stockage,
 // lien avec le launcher Ednid Factory (compte, thème, Reprendre, succès).
 const { app, BrowserWindow, ipcMain, dialog, nativeImage, shell, clipboard, Menu } = require('electron');
+require('./src/ednid-crash').install({ app: 'ednid-sheets', electron: require('electron') }); // rapports de plantage anonymes (launcher Ednid Factory)
 const fs = require('fs');
 const path = require('path');
 const ednidLink = require('./src/ednid-link');

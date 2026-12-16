@@ -1,5 +1,10 @@
 # Notes de version
 
+## 1.1.2
+
+- Correction : le logiciel plantait au démarrage (« Cannot find module 'call-bind-apply-helpers' »).
+- Rapports de plantage anonymes, envoyés par le launcher si l'option est cochée (Paramètres → Confidentialité).
+
 ## 1.1.1
 
 - Ctrl+Z, Ctrl+Y et Ctrl+Maj+Z fonctionnent pendant la saisie dans une cellule (un mot à la fois) et quand le focus est sur une liste de la barre d'outils.
