@@ -204,14 +204,15 @@ ipcMain.handle('app:info', () => ({ name: APP_NAME, version: app.getVersion() })
 app.whenReady().then(() => {
   // Menu minimal : les raccourcis du tableur (Ctrl+Z, Ctrl++, Ctrl+-…) sont gérés par la page
   Menu.setApplicationMenu(Menu.buildFromTemplate([
+    ...(process.platform === 'darwin' ? [
+      { label: app.name, submenu: [{ role: 'hide', label: 'Masquer' }, { role: 'hideOthers', label: 'Masquer les autres' }, { role: 'unhide', label: 'Tout afficher' }, { type: 'separator' }, { role: 'quit', label: 'Quitter' }] },
+      { label: 'Édition', submenu: [{ role: 'cut', label: 'Couper' }, { role: 'copy', label: 'Copier' }, { role: 'paste', label: 'Coller' }, { role: 'selectAll', label: 'Tout sélectionner' }] },
+    ] : []),
     { label: 'Affichage', submenu: [{ role: 'toggleDevTools', label: 'Outils de développement' }, { role: 'togglefullscreen', label: 'Plein écran' }] },
   ]));
   createWindow();
   // Lancé depuis le launcher avec « Reprendre » : on envoie la demande une fois la page chargée
   win.webContents.once('did-finish-load', () => ednid.handleArgv(process.argv));
-  app.on('activate', () => { if (!win) createWindow(); });
 });
 
-app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin') app.quit();
-});
+app.on('window-all-closed', () => app.quit()); // une seule fenêtre : on quitte aussi sur Mac
