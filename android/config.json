@@ -1,0 +1,1 @@
+{ "package": "com.ednidfactory.sheets", "nom": "Ednid Sheets", "fond": "#21a366", "barre": ".topbar", "remplace": { "exceljs": "exceljs.js" } }

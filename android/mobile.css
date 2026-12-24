@@ -1,0 +1,60 @@
+/* Ednid Sheets sur téléphone */
+@media (max-width: 760px) {
+  /* Barre du haut : nom, enregistrer, menu ⋮ (toutes les actions) */
+  .topbar { min-height: 52px; padding: 4px 6px 4px 14px; gap: 6px; }
+  .brand { font-size: 17px; margin: 0; }
+  .account { max-width: 34vw; overflow: hidden; white-space: nowrap; }
+  .menu { display: none; }
+  .menu.ouvert { display: block; position: fixed; top: 56px; right: 8px; z-index: 170; min-width: 240px; max-height: calc(100% - 70px); overflow: auto; padding: 6px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+  .menu.ouvert button { display: block; width: 100%; padding: 13px 14px; text-align: left; font-size: 15px; }
+  .menu.ouvert .sep { display: block; width: auto; height: 1px; margin: 4px 8px; }
+  .m-rond { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; flex: none; }
+  .m-rond svg { width: 23px; height: 23px; }
+
+  /* Outils : une seule ligne qui défile */
+  .toolbar { flex-wrap: nowrap; overflow-x: auto; padding: 5px 8px; }
+  .toolbar > *, .toolbar .group > * { flex: none; }
+  .toolbar button, .toolbar button.icon { min-width: 40px; height: 40px; padding: 0 9px; }
+  .toolbar select, .toolbar .font-size { height: 38px; font-size: 15px; }
+
+  .findbar { padding: 8px 10px; }
+  .findbar input:not([type]) { flex: 1 1 40%; width: auto; min-width: 0; font-size: 16px; padding: 8px 10px; }
+  .findbar button { padding: 9px 12px; border: 1px solid var(--line); }
+
+  .modal { align-items: flex-end; }
+  .modal-box, .modal-box:has(.symbols), .modal-box:has(#dlgSize) { width: 100%; max-width: none; max-height: 88%; overflow: auto; border-radius: 18px 18px 0 0; border-width: 1px 0 0; padding: 18px 16px; }
+  .modal-box input, .modal-box select { font-size: 16px; min-height: 42px; }
+  .modal-box input[type="checkbox"] { min-height: 0; width: 20px; height: 20px; }
+  .modal-actions button { padding: 12px 16px; }
+  .statusbar { gap: 12px; padding: 4px 12px; white-space: nowrap; overflow: hidden; }
+  .toast { width: max-content; max-width: 92vw; }
+}
+@media (min-width: 761px) { .m-rond { display: none; } }
+@media (max-width: 760px) {
+  .brand-icon { display: none; }
+  .toolbar .group { flex: none; }
+  .formulabar { padding: 6px 8px; gap: 6px; }
+  .namebox { width: 64px; padding: 9px 4px; }
+  .formula-input { min-width: 0; font-size: 16px; padding: 9px 10px; }
+  .m-valider { display: grid; place-items: center; flex: none; width: 42px; height: 42px; padding: 0; background: var(--accent); color: #fff; }
+  .m-valider svg { width: 22px; height: 22px; }
+  .m-valider[hidden] { display: none; }
+  .sheet-head { padding: 2px 12px; } .sheet-title { min-width: 0; font-size: 15px; }
+  .grid-wrap { overscroll-behavior: contain; }
+  /* Plus gros sous le doigt */
+  .fill-handle { width: 16px; height: 16px; border-radius: 50%; right: 1px; bottom: 1px; }
+  .col-grip { width: 18px; right: -4px; } .row-grip { height: 14px; bottom: -4px; }
+  .filter-btn { width: 22px; height: 22px; line-height: 20px; }
+  .tabsbar { min-height: 44px; } .tab { padding: 10px 16px; } .tabsbar .icon { min-width: 42px; }
+  .ctxmenu { max-height: 70%; overflow: auto; min-width: 250px; } .ctxmenu button { flex: none; padding: 12px; font-size: 15px; } .ctxmenu kbd { display: none; }
+  .autocomplete { min-width: 0; max-width: none; left: 8px !important; right: 8px; }
+  .ac-item { padding: 9px 10px; } .ac-help { display: none; }
+  .palette { grid-template-columns: repeat(10, 28px); } .palette .sw { width: 28px; height: 28px; }
+  .popover { max-width: calc(100vw - 12px); }
+  .fp-list label { padding: 7px 0; }
+  .fn-item { padding: 10px 8px; }
+  #saveState { display: none; }
+  #stats { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .zoom { margin-left: auto; flex: none; }
+  .statusbar #fileState { margin: 0; flex-shrink: 5; min-width: 0; }
+}
+@media (min-width: 761px) { .m-valider { display: none; } }
